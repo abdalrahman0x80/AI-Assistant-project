@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>AI Assistant v1</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    </head>
+
+<body class="h-full">
+    <main class="bg-[hsl(232.94deg_51.52%_93.53%)] flex h-full ">
+        <section class="sidebar flex flex-col justify-between h-full flex-wrap p-5">
+            <ul class="*:my-5 text-2xl">
+                <li><i
+                        class="bx bx-plus bg-black text-white p-2 rounded-full shadow-lg border cursor-pointer border-black"></i>
+                </li>
+                <li>
+                    <i class="bx bx-code bg-white text-black p-2 rounded-full shadow-lg border border-white cursor-pointer "></i>
+
+                </li>
+                <li>
+                    <i class="bx bx-search bg-white text-black p-2 rounded-full shadow-lg border border-white cursor-pointer "></i>
+
+                </li>
+            </ul>
+            <div class="logo">
+                <img src="logo/logo.png" class="w-10 rounded-full" alt="">
+            </div>
+        </section>
+        <section
+            class="rounded-tl-[40px] p-7 grid grid-rows-[20px_1fr_auto] rounded-bl-[40px]   border bg-[white]  border-[#0000000e]  w-full backdrop-blur">
+            <!-- topbar -->
+            <header class="flex items-center justify-between">
+                <div class="title text-lg items-center text-[#0000007e] flex">
+                    <i class='bx  bx-sparkles'></i>
+                    <span class="block mx-2">AI Assistant</span>
+                </div>
+                <div>
+                    <h1 class="font-bold">Daily User</h1>
+                </div>
+                <div><button onclick="window.close()"
+                        class="flex items-center bg-black px-4 text-white p-2 rounded-full shadow-lg cursor-pointer"><span>Exit</span>
+                        <i class='bx  bx-arrow-in-right-square-half'></i> </button></div>
+            </header>
+            <!-- messages start -->
+            <div id="message-body" class="mt-7 flex flex-col wrap-break-word break-all gap-2 lg:mx-20 messages overflow-auto">
+               
+                
+            </div>
+            <!-- end messages -->
+            <!-- controls and prompt -->
+            <div class="bg-linear-to-b from-[hsl(232.94deg_51.52%_93.53%)] to-transparent pt-2 px-2 pb-1 rounded-[30px]">
+                <div class="upgrade flex items-center text-[#00000071] cursor-pointer">
+                    <div class="flex items-center justify-between mx-5 w-full">
+                        <div class="p-1">
+                        <i class='bx  bx-sparkles-alt mr-1'></i> <span>Upgrade Your plan</span>
+                    </div>
+                    <div class="sm:block hidden"><i class='bx  bx-sparkles'    ></i> Powered By Abdelrahman</div>
+                    </div>
+                </div>
+                <div class="controls bg-white rounded-xl items-center flex shadow-xl p-7">
+                
+               <div class="w-full items-center flex gap-2">
+                <div>
+                    <i class="bx bx-plus"></i>
+                </div>
+                 <textarea placeholder='Example : "Explain about LinkedList"' class=" resize-none   max-h-[200px] outline-0 h-auto mt-5 w-full" id="prompt"></textarea>
+                <button id="btn-send"><i class="bx bx-send bg-black text-white cursor-pointer shadow-lg p-3 text-xl rounded-full"></i></button>
+                </div>
+                
+            </div>
+
+            </div>
+        </section>
+
+    </main>
+    <!-- add logic to here -->
+    <!-- <script>
+        $(document).ready(function(){
+            let area = $("textarea");
+            let value = $("textarea")[0].value;
+            area.on("input",function(){
+                 area.css({"height":"auto"});
+                let scrollHeight = area[0].scrollHeight;
+                area.css({
+                   "height":`${scrollHeight}px` 
+                });
+            });
+            $("#btn-send").click(async function(){
+                
+                    let createMyMessages = document.createElement("div");
+                    createMyMessages.classList = "message-right flex justify-end";
+                    let createActMyMessage = document.createElement("div");
+                    createActMyMessage.classList = "my-message max-w-1/2 bg-black text-white inline-block p-4 rounded-bl-xl rounded-t-xl";
+                    createActMyMessage.textContent = $("textarea").val();
+                    createMyMessages.appendChild(createActMyMessage);
+                    $("#message-body").append(createMyMessages);
+                    $("textarea").val('');
+                    $("#btn-send").attr("disabled","true");
+                // you can use my api key not problem
+                let fetcher = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json",
+                        "X-goog-api-key":`AIzaSyB5-dhfUtC7Bp8DbLNQmParvx74CSgZoyk`
+                    },
+                    body:JSON.stringify({
+                        "contents":[{
+                            "parts":[{
+                            "text":$("textarea").val()
+                            }]
+                        }]
+                    })
+                });
+               
+                let response = await fetcher.json();
+                let result = response.candidates[0].content.parts[0].text;
+                let createMessage = ` 
+                <div class="message-left ">
+                <div class="my-message max-w-1/2 bg-black text-white inline-block p-4 rounded-br-xl rounded-t-xl">
+                        ${result}
+                    </div>
+                </div>`;
+
+                let createMessageLeft = document.createElement("div");
+                createMessageLeft.classList.add("message-left");
+                let createActMessage = document.createElement("div");
+                createActMessage.classList = "my-message max-w-1/2 bg-black text-white inline-block p-4 rounded-br-xl rounded-t-xl";
+                createActMessage.textContent = result;
+                createMessageLeft.appendChild(createActMessage); 
+                $("#message-body").append(createMessageLeft);
+                $("#btn-send").removeAttr("disabled")
+            });
+        })
+    </script> -->
+    <script>
+    $(document).ready(function () {
+        let area = $("textarea");
+
+        area.on("input", function () {
+            area.css({ "height": "auto" });
+            let scrollHeight = area[0].scrollHeight;
+            area.css({ "height": `${scrollHeight}px` });
+        });
+
+        $("#btn-send").click(async function () {
+            let userMsg = $("textarea").val().trim();
+            if (userMsg.length === 0) return;
+
+           
+            let userMsgBox = document.createElement("div");
+            userMsgBox.classList = "message-right flex justify-end";
+
+            let userBubble = document.createElement("div");
+            userBubble.classList = "my-message wrap-break-word max-w-1/2 bg-black text-white inline-block p-4 rounded-bl-xl rounded-t-xl";
+            userBubble.textContent = userMsg;
+
+            userMsgBox.appendChild(userBubble);
+            $("#message-body").append(userMsgBox);
+
+            $("textarea").val('');
+            $("#btn-send").attr("disabled", "true");
+
+            
+            let fetcher = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-goog-api-key": `AIzaSyB5-dhfUtC7Bp8DbLNQmParvx74CSgZoyk`
+                },
+                body: JSON.stringify({
+                    "contents": [{
+                        "parts": [{ "text": userMsg }]
+                    }]
+                })
+            });
+
+            let response = await fetcher.json();
+            let result = response.candidates[0].content.parts[0].text;
+            let htmlMarkdown = marked.parse(result);
+            let safeHTML = DOMPurify.sanitize(htmlMarkdown);
+            let aiMsgBox = document.createElement("div");
+            aiMsgBox.classList.add("message-left");
+            let aiBubble = document.createElement("div");
+            aiBubble.classList = "my-message   w-full wrap-break-word  inline-block p-4 rounded-br-xl rounded-t-xl";
+            aiBubble.innerHTML = safeHTML;
+            aiMsgBox.appendChild(aiBubble);
+            $("#message-body").append(aiMsgBox);
+
+            $("#btn-send").removeAttr("disabled");
+        });
+    });
+</script>
+
+</body>
+
+</html>
